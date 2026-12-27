@@ -125,13 +125,32 @@ footer .meta { font-family: var(--font-mono); font-size: 12px; color: var(--stee
   .print-btn { margin-left: 0; }
 }
 
+/* Paper and PDF: one scale in points, so the full version fits three Letter pages
+   and the other two fit two. Inter at 9.25pt reads like 11pt Calibri. */
 @media print {
-  body { background: #fff; font-size: 10.5pt; line-height: 1.45; }
-  .topbar, .versions, footer, .no-print { display: none !important; }
+  :root { --ink-soft: #2C3C50; --steel: #44566B; }
+  body { background: #fff; font-size: 9.25pt; line-height: 1.33; }
+  .skip-link, .topbar, .versions, footer, .no-print { display: none !important; }
   .wrap { max-width: none; padding: 0; }
   .resume { border: none; padding: 0; margin: 0; border-radius: 0; }
-  .resume section { margin-top: 16px; }
-  .job { margin-bottom: 12px; break-inside: avoid; }
+  .resume header h1 { font-size: 22pt; }
+  .resume header .role { font-size: 12pt; margin: 1pt 0 4pt; }
+  .resume header .contact-line { font-size: 8.5pt; }
+  .resume section { margin-top: 8pt; }
+  .resume h2 { font-size: 8.5pt; padding-bottom: 2pt; margin-bottom: 4pt; }
+  .resume ul { padding-left: 13pt; }
+  .resume p + ul { margin-top: 2pt; }
+  .resume li, .skills li { margin-bottom: 1pt; }
+  .job { margin-bottom: 5.5pt; }
+  .job h3 { font-size: 11pt; }
+  .job h4 { font-size: 10pt; margin-top: 4pt; }
+  .job .when { font-size: 8pt; margin: 0 0 2pt; }
+  /* A long job may run over the page, but a heading is never left alone at the
+     foot of a page and a bullet is never cut in half. */
+  .resume h2, .job h3, .job h4, .job .when { break-after: avoid; }
+  .resume li { break-inside: avoid; }
+  .job li:first-child:not(:last-child) { break-after: avoid; }
+  .job li:last-child:not(:first-child) { break-before: avoid; }
   a { color: inherit; text-decoration: none; }
-  @page { margin: 0.6in; }
+  @page { margin: 0.5in; }
 }
