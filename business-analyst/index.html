@@ -11,23 +11,25 @@
 <link rel="stylesheet" href="../assets/site.css" />
 </head>
 <body>
+  <a class="skip-link" href="#resume">Skip to the resume</a>
   <div class="wrap">
-    <div class="topbar">
+    <header class="topbar">
       <a class="wordmark" href="https://linkbridges.org/">link<b>bridges</b>.org</a>
-      <nav><a href="../index.html" aria-current="page">resume</a> · <a href="https://linkbridges.org/">games</a></nav>
-    </div>
+      <nav aria-label="Site"><a href="../index.html" aria-current="true">resume</a> · <a href="https://linkbridges.org/">games</a></nav>
+    </header>
 
-    <div class="versions">
+    <nav class="versions" aria-label="Resume versions">
       <span class="label">Version</span>
       <a class="pill" href="../index.html">Full</a><a class="pill" href="../business-analyst/index.html" aria-current="page">Business Analyst</a><a class="pill" href="../systems-automation/index.html">Systems and Automation</a>
-      <button class="pill print-btn" onclick="window.print()">Print or save as PDF</button>
-    </div>
+      <button type="button" class="pill print-btn" onclick="window.print()">Print or save as PDF</button>
+    </nav>
 
+    <main id="resume">
     <article class="resume">
       <header>
         <h1>Brandon Bridges</h1>
         <div class="role">Salesforce Business Analyst</div>
-        <div class="contact-line">Cypress, Texas · <a href="mailto:brandon.bridges@gmail.com">brandon.bridges@gmail.com</a> · <a href="https://linkedin.com/in/thebrandonbridges">linkedin.com/in/thebrandonbridges</a> · <a href="https://github.com/BrandonWilliamBridges">github.com/BrandonWilliamBridges</a> · <a href="https://linkbridges.org">linkbridges.org</a></div>
+        <div class="contact-line">Cypress, Texas<span class="sep"> · </span><a href="mailto:brandon.bridges@gmail.com">brandon.bridges@gmail.com</a><span class="sep"> · </span><a href="https://linkedin.com/in/thebrandonbridges">linkedin.com/in/thebrandonbridges</a><span class="sep"> · </span><a href="https://github.com/BrandonWilliamBridges">github.com/BrandonWilliamBridges</a><span class="sep"> · </span><a href="https://linkbridges.org">linkbridges.org</a></div>
       </header>
 
       <section>
@@ -141,6 +143,7 @@
         </ul>
       </section>
     </article>
+    </main>
 
     <footer>
       <div class="contact"><a href="mailto:brandon.bridges@gmail.com">Get in touch →</a></div>

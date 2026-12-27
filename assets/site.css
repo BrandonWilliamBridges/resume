@@ -4,7 +4,7 @@
   --card: #FFFFFF;
   --ink: #16243A;
   --ink-soft: #45586E;
-  --steel: #6B7E94;
+  --steel: #5A6C81; /* small labels and dates: 4.6 to 1 or better on both backgrounds */
   --line: #C5CFDA;
   --cable: #2456C9;
   --signal: #E8922E;
@@ -20,6 +20,8 @@ body {
 }
 a { color: var(--cable); }
 .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 1; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 0 0 8px 0; }
+.skip-link:focus { left: 0; }
 
 /* top bar */
 .topbar {
@@ -99,6 +101,7 @@ footer .meta { font-family: var(--font-mono); font-size: 12px; color: var(--stee
   border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 14px;
 }
 .resume p { color: var(--ink-soft); }
+.resume p + ul { margin-top: 8px; }
 .resume ul { padding-left: 20px; color: var(--ink-soft); }
 .resume li { margin-bottom: 6px; }
 .resume li::marker { color: var(--steel); }
@@ -111,10 +114,13 @@ footer .meta { font-family: var(--font-mono); font-size: 12px; color: var(--stee
 .skills li { margin-bottom: 8px; }
 .result { color: var(--ink); font-weight: 500; }
 
-@media (max-width: 640px) {
+@media screen and (max-width: 640px) {
+  .wrap { padding: 0 16px; }
   .paths { grid-template-columns: 1fr; }
-  .resume { padding: 28px 22px; }
+  .resume { padding: 28px 20px; }
   .resume header h1 { font-size: 32px; }
+  .resume header .contact-line a { display: block; width: fit-content; padding: 3px 0; }
+  .resume header .contact-line .sep { display: none; }
   .topbar nav { font-size: 12px; }
   .print-btn { margin-left: 0; }
 }
